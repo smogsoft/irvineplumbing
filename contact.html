@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Irvine Plumbing & Heating</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/menu.css" />
+<link rel="stylesheet" href="css/validationEngine.jquery.css" />
+
+<!-- Modern secure jQuery -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<!-- Local scripts (all load over HTTPS now) -->
+<script src="js/cufon-yui.js"></script>
+<script src="js/Droid_Sans_400.font.js"></script>
+<script src="js/Droid_Sans_bold_700.font.js"></script>
+<script src="js/script.js"></script>
+<script src="js/jquery.validationEngine-en.js"></script>
+<script src="js/jquery.validationEngine.js"></script>
+
+<script>
+jQuery(function($){
+  const jd = jQuery.noConflict();
+  
+  // Validate phone field dynamically
+  jd("#txtNumber").on("input", function() {
+    if (jd(this).val().trim() !== "") {
+      jd(this).addClass("validate[custom[telephone]]");
+    } else {
+      jd(this).removeClass("validate[custom[telephone]]");
+    }
+  });
+
+  // Validate website URL field
+  jd("#txtWebSite").on("input", function() {
+    if (jd(this).val().trim() !== "http://") {
+      jd(this).addClass("validate[custom[url]]");
+    } else {
+      jd(this).removeClass("validate[custom[url]]");
+    }
+  });
+
+  jd("#myfrm").validationEngine('attach', {
+    onValidationComplete: function(form, status) {
+      if (status) form.submit(); // ensures the form POSTs to FormSubmit
+    }
+  });
+
+});
+</script>
+</head>
+
+<body>
+<div id="main_wrapp">
+  <div id="header">
+    <div class="headerleft">
+      <div class="logo">
+        <a href="index.html"><img src="image/logo.png" width="200" height="198" alt="Irvine Plumbing & Heating" /></a>
+      </div>
+    </div>
+
+    <div class="headerright">
+      <div class="facebook">
+        <div class="fbicon">
+          <a href="https://www.facebook.com/pages/Irvine-Plumbing-and-Heating/223918274299510">
+            <img src="image/fbicon.gif" width="32" height="32" alt="Facebook" />
+          </a>
+        </div>
+        <div class="fbicontxt">403-990-8644<br /><span>CALL US</span></div>
+        <div class="fbcall"></div>
+      </div>
+      <a href="contact.html" class="contactbtn"></a>
+      <div class="lady">
+        <img src="image/headerimg.png" width="187" height="268" alt="" />
+      </div>
+    </div>
+
+    <div class="clear"></div>
+
+    <div id="navigation">
+      <ul id="topnav">
+        <li><a href="index.html" class="home"></a></li>
+        <li><a href="plumbing.html" class="products"></a></li>
+        <li><a href="testimonial.html" class="sale"></a></li>
+        <li><a href="about.html" class="community"></a></li>
+        <li><a href="contact.html" class="store active5"></a></li>
+      </ul>
+    </div>
+    <div class="clear"></div>
+  </div>
+
+  <div id="contentup">
+    <h1>Contact Us</h1>
+    <div class="contact_main">
+      <form id="myfrm" name="myfrm" action="https://formsubmit.co/service@irvineplumbing.ca" method="POST">
+        <input type="hidden" name="_subject" value="New Contact from Irvine Plumbing & Heating!">
+        <input type="hidden" name="_captcha" value="true">
+        <input type="hidden" name="_next" value="thank_you.html">
+        <input type="text" name="_honey" style="display:none">
+
+        <div class="input_main">
+          <label><b>What is your phone number?</b></label><br />
+          <input type="text" name="txtNumber" id="txtNumber" class="txtbox" />
+        </div>
+
+        <div class="input_main">
+          <label><b>What is your name?</b></label><br />
+          <input type="text" name="txtName" id="txtName" class="validate[required,custom[onlyLetter]] txtbox" />
+        </div>
+
+        <div class="input_main">
+          <label><b>What is your email?</b></label><br />
+          <input type="email" name="txtEmail" id="txtEmail" class="validate[required,custom[email]] txtbox" />
+        </div>
+
+        <div class="input_main">
+          <label><b>Message</b></label><br />
+          <textarea id="txtMessage" name="txtMessage" cols="45" rows="5" class="validate[required] txtbox"></textarea>
+        </div>
+
+				<div class="input_main">
+					</div>
+
+				<div class="input_main">
+          <p style="font-size: 12px; color: #666;">
+            Protected by <a href="https://formsubmit.co" target="_blank">FormSubmit</a>.
+          </p>
+					<input type="submit" id="Submit" class="submit" value="Send Message" />
+				</div>
+
+    </div>
+  </div>
+
+  <div id="footer">
+    <div id="footercontent">
+      <div class="footernav">
+        <div class="footerinfo">
+          <ul>
+            <li><a href="index.html">Home</a></li><li>/</li>
+            <li><a href="plumbing.html">Services</a></li><li>/</li>
+            <li><a href="testimonial.html">Testimonials</a></li><li>/</li>
+            <li><a href="about.html">About Us</a></li><li>/</li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+          <ul><li>© Copyright 2011–2025 Irvine Plumbing. All rights reserved.</li></ul>
+          <ul>
+            <li>
+              <a href="https://www.facebook.com/pages/Irvine-Plumbing-and-Heating/223918274299510">
+                <img src="image/footer-fb.gif" width="134" height="49" alt="Facebook" />
+              </a>
+            </li>
+            <li><img src="image/footer-phone.gif" width="171" height="49" alt="Phone" /></li>
+          </ul>
+        </div>
+        <div class="footerlogo">
+          <a href="https://www.aguaesolutions.com/">Website Design By</a>
+        </div>
+      </div>
+      <div class="truck">
+        <img src="image/truck-img.png" width="353" height="188" alt="" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Removed insecure HTTP GA code. Replace below with GA4 snippet if needed -->
+</body>
+</html>
